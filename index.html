@@ -393,31 +393,49 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <path class="p" d="M190 44c-9-12-15-19-15-27a15 15 0 0130 0c0 8-6 15-15 27z"/><circle class="pk" cx="190" cy="17" r="6"/>
 </svg><dl>
         <dt>Project</dt><dd>Karoute, driving lessons in Toronto</dd>
-        <dt>Status</dt><dd>In progress</dd>
-        <dt>Stack</dt><dd>WordPress, WooCommerce, booking plugin, custom post types, ACF</dd>
-        <dt>Live</dt><dd><a href="https://www.karoute.com/">karoute.com</a></dd>
+        <dt>Status</dt><dd>Homepage redesign built; launch pending</dd>
+        <dt>Stack</dt><dd>WordPress, Blocksy, Elementor, custom booking plugin (PHP, REST API), GA4 via GTM</dd>
+        <dt>Current site</dt><dd><a href="https://www.karoute.com/">karoute.com</a></dd>
       </dl></div>
       <div>
-        <h3>A booking site for driving lessons, planned around local search from day one</h3>
-        <p>My own project: learners book lessons with approved instructors, track their hours, and get ready for the road test. I'm planning the site structure for SEO before writing any pages, so every page has a search it's meant to rank for.</p>
+        <h3>A homepage built to turn learner drivers into free-lesson leads</h3>
+        <p>Karoute is a driving school launching in downtown Toronto. I rebuilt its homepage in WordPress around one goal: get a learner's mobile number for a free first lesson, then make booking and pricing obvious.</p>
         <div class="cols">
           <div>
-            <h4>Build plan</h4>
+            <h4>What I built</h4>
             <ul class="ticks">
-              <li>Postal-code instructor matching (custom plugin) → package → time and pickup spot.</li>
-              <li>Instructor profiles as a custom post type with ratings.</li>
-              <li>Student dashboard for logged lesson hours.</li>
-              <li>G1 practice quiz as a free tool that attracts links and searches.</li>
+              <li>Homepage in free Elementor on the Blocksy theme, native widgets only, so the team can edit it without code.</li>
+              <li>My own <code>karoute-booking</code> plugin: custom post types for packages, instructors and bookings, plus REST endpoints for bookings and leads.</li>
+              <li>Postal-code check, price calculator and a free-lesson form with CASL text-message consent, as shortcodes.</li>
+              <li>Tested at desktop and 390&nbsp;px phone width for overflow, dead links, contrast and broken images before calling it done.</li>
             </ul>
           </div>
           <div>
-            <h4>SEO and tracking plan</h4>
+            <h4>Tracking and SEO plan</h4>
             <ul class="ticks">
-              <li>One page per neighbourhood and city (Scarborough, North York, Etobicoke…), each with its own instructors and FAQs.</li>
+              <li>dataLayer events ready for GA4 in GTM: <code>kr_lead_start</code> → <code>generate_lead</code>, plus <code>sign_up_sms_optin</code> and <code>kr_calculator_used</code>.</li>
+              <li>Service area starts with downtown postal codes (M4, M5, M6); a page per neighbourhood comes next, then the GTA.</li>
               <li>DrivingSchool, FAQPage and Review schema.</li>
-              <li>GA4 booking funnel: <code>postal_code_entered</code> → <code>package_selected</code> → <code>purchase</code>.</li>
             </ul>
           </div>
+        </div>
+        <div class="shots">
+          <figure>
+            <picture>
+              <source srcset="images/karoute-hero.webp" type="image/webp">
+              <img src="images/karoute-hero.jpg" width="1200" height="933" loading="lazy" decoding="async" alt="Karoute homepage hero: the headline 'Your licence, a smart move.', a postal-code search with a Find instructors button, a photo of a smiling learner driver, and offer cards for a free first lesson, the $849 BDE program and $85 single lessons.">
+            </picture>
+            <figcaption>Hero and offers: postal-code search first, the free lesson as the lead offer, real prices next to it.</figcaption>
+          </figure>
+          <figure>
+            <div class="tall" tabindex="0" role="region" aria-label="Full Karoute home page, scrollable">
+              <picture>
+                <source srcset="images/karoute-home.webp" type="image/webp">
+                <img src="images/karoute-home.jpg" width="900" height="5166" loading="lazy" decoding="async" alt="The full Karoute homepage: hero, stats, benefits, a lesson price calculator, how it works, packages, the Ontario G1 to G licence path, a downtown Toronto band, reviews, FAQ, the free-lesson sign-up form and footer.">
+              </picture>
+            </div>
+            <figcaption>Full homepage (scroll inside the frame): calculator, packages, licence path, reviews, FAQ and the free-lesson form.</figcaption>
+          </figure>
         </div>
       </div>
     </article>
