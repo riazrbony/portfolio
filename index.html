@@ -550,9 +550,21 @@ footer ul li{display:flex;align-items:center;gap:12px;margin-bottom:12px}
       </tbody>
     </table>
     <p class="small" style="margin-top:14px">Checked from the public homepage only. Next I'd confirm the structured data in Google's Rich Results Test, check Search Console coverage and Core Web Vitals, and check that Request a Quote submissions are counted as GA4 key events.</p>
+    <h3 class="iconh" style="margin:40px 0 16px"><svg class="ico hico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5L21 21"/></svg>Beyond the homepage: 16 more pages</h3>
+    <p>On 1 December 2026 I checked the capability, sector, certification, shop, product and Knowledge Hub pages. Some of the groundwork is already strong: GA4 and Tag Manager are installed, robots.txt welcomes AI crawlers, an llms.txt file is in place, and articles carry BlogPosting schema. These are the next fixes.</p>
+    <table class="audit stack">
+      <thead><tr><th>Finding</th><th>Why it matters</th><th>Fix</th><th>Priority</th></tr></thead>
+      <tbody>
+        <tr><td>Quote-only parts carry a placeholder price of CA$1.00 in their Product schema, with no brand or part number field</td><td>Google can show "$1.00" in results for a part that is really quote-only, and the specs are buried in one block of description text.</td><td>Drop the placeholder price, and add <code>mpn</code>, <code>brand</code> and specs as <code>additionalProperty</code>, which is what my plugin below does.</td><td><span class="pri h">High</span></td></tr>
+        <tr><td>The shop page's title tag is a product name ("MS25042-22D W/CHAIN. DUST CAP…")</td><td>The main catalogue page tells Google it's about one dust cap.</td><td>Give the archive its own title, e.g. "Connectors, Cable &amp; Parts Catalogue | MRO Electronics".</td><td><span class="pri h">High</span></td></tr>
+        <tr><td>Most images on the capability pages have no alt text (22 of 24 on All Capabilities, 27 of 30 on Cable Assemblies)</td><td>Lost image search for photos of real work, and an accessibility gap.</td><td>Describe the product and process photos; leave decorative images empty on purpose.</td><td><span class="pri m">Medium</span></td></tr>
+        <tr><td>Product meta descriptions run to 600+ characters, and product H1s end with a stray "^"</td><td>Google cuts descriptions at about 155 characters; the stray character looks like a template bug.</td><td>Generate a short description from the part's key specs; fix the template.</td><td><span class="pri m">Medium</span></td></tr>
+        <tr><td>Page titles disagree on company age ("35+ years" vs "over 30") and include "#1 in the world"</td><td>Defence buyers check claims, and inconsistent numbers weaken trust.</td><td>Use one founding year and plain, descriptive titles.</td><td><span class="pri l">Low</span></td></tr>
+      </tbody>
+    </table>
     <h3 class="iconh" style="margin-top:40px"><svg class="ico hico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l4 4M3 21l9-9M11 4l5 5 3-3-5-5z"/></svg>Then I built the fixes: a working concept</h3>
     <p>To show the audit in practice, I built a small WooCommerce concept on my laptop with every fix applied and my B2B Spec &amp; Quote plugin running: a real Connectors category, an H1 that names the product, each phone number dialling its own line, search by part number, and quote-only products with spec tables and datasheets. Each quote is saved, emailed to sales and sent to the <code>dataLayer</code> as <code>generate_lead</code>.</p>
-    <p>Building it surfaced a real gap: <strong>WooCommerce prints no Product schema at all for products without a price</strong>, which is every quote-only part in a catalogue like MRO's. My plugin now prints Product schema with the part number and specs for those products.</p>
+    <p>Building it surfaced a real gap: <strong>WooCommerce prints no Product schema at all for products without a price</strong>, which is every quote-only part in a catalogue like MRO's. My plugin now prints Product schema with the part number and specs for those products. That gap is likely why MRO's live product pages carry a CA$1.00 placeholder price: the plugin removes the need for it.</p>
     <div class="shots">
       <figure>
         <picture>
@@ -581,7 +593,7 @@ footer ul li{display:flex;align-items:center;gap:12px;margin-bottom:12px}
     <table class="audit stack mx" style="margin-top:22px">
       <thead><tr><th>Site</th><th>Technical articles</th><th>Industry pages</th><th>Quote tools</th><th>French site</th><th>Tracking tags seen</th></tr></thead>
       <tbody>
-        <tr class="me"><td>MRO Electronics, Calgary</td><td class="best">15 Knowledge Hub articles</td><td>3 (Aerospace, Defense, All sectors)</td><td>Contact form</td><td>No</td><td>Tag Manager, Site Kit, LinkedIn</td></tr>
+        <tr class="me"><td>MRO Electronics, Calgary</td><td class="best">15 Knowledge Hub articles</td><td>3 (Aerospace, Defense, All sectors)</td><td>Contact form</td><td>No</td><td>GA4, Tag Manager, Site Kit, LinkedIn</td></tr>
         <tr><td><a href="https://xactems.com/">XACT EMS</a>, Calgary</td><td>News + 1 case study</td><td class="best">7</td><td class="best">Quote form, "free drawing" offer, cable configurator</td><td>No</td><td>Two Tag Manager containers</td></tr>
         <tr><td><a href="https://www.pmk.com/">Promark Electronics</a>, Montreal</td><td>None found</td><td>5</td><td>Quote form</td><td class="best">Yes</td><td>Tag Manager, LinkedIn</td></tr>
         <tr><td><a href="https://terminal.ca/">Terminal &amp; Cable</a>, Carignan QC</td><td>None found</td><td>None</td><td>Contact links</td><td>Documents only</td><td>None seen</td></tr>
@@ -645,7 +657,7 @@ footer ul li{display:flex;align-items:center;gap:12px;margin-bottom:12px}
     </div>
 
     <h3 class="iconh" style="margin:40px 0 16px"><svg class="ico hico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>How I'd count every quote request in GA4</h3>
-    <p>None of the competitors shows signs of strong lead tracking, so MRO can lead here too. MRO already has Tag Manager installed. The plan is to confirm GA4 runs through it, then send these events:</p>
+    <p>MRO is the only site of the five with GA4 visible in its page source, alongside Tag Manager, so the base is in place. The next step is making sure every quote request is counted, and that GA4 isn't loaded twice (by Site Kit and Tag Manager), which would double-count visits. These are the events I'd send:</p>
     <table class="audit stack">
       <thead><tr><th>GA4 event</th><th>Fires when</th><th>Key event?</th></tr></thead>
       <tbody>
