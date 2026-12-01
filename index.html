@@ -407,6 +407,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
               <li>Homepage in free Elementor on the Blocksy theme, native widgets only, so the team can edit it without code.</li>
               <li>My own <code>karoute-booking</code> plugin: custom post types for packages, instructors and bookings, plus REST endpoints for bookings and leads.</li>
               <li>Postal-code check, price calculator and a free-lesson form with CASL text-message consent, as shortcodes.</li>
+              <li>Reviews carousel with 14 real Google reviews (5.0 from 37), quoted word for word, 3 at a time with arrow and keyboard controls.</li>
               <li>Tested at desktop and 390&nbsp;px phone width for overflow, dead links, contrast and broken images before calling it done.</li>
             </ul>
           </div>
@@ -425,7 +426,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
               <source srcset="images/karoute-hero.webp" type="image/webp">
               <img src="images/karoute-hero.jpg" width="1200" height="933" loading="lazy" decoding="async" alt="Karoute homepage hero: the headline 'Your licence, a smart move.', a postal-code search with a Find instructors button, a photo of a smiling learner driver, and offer cards for a free first lesson, the $849 BDE program and $85 single lessons.">
             </picture>
-            <figcaption>Hero and offers: postal-code search first, the free lesson as the lead offer, real prices next to it.</figcaption>
+            <figcaption>Hero and offers: postal-code search first, the free lesson as the lead offer, real prices ($599 BDE, $60 single lesson) next to it.</figcaption>
           </figure>
           <figure>
             <div class="tall" tabindex="0" role="region" aria-label="Full Karoute home page, scrollable">
@@ -434,7 +435,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
                 <img src="images/karoute-home.jpg" width="900" height="5166" loading="lazy" decoding="async" alt="The full Karoute homepage: hero, stats, benefits, a lesson price calculator, how it works, packages, the Ontario G1 to G licence path, a downtown Toronto band, reviews, FAQ, the free-lesson sign-up form and footer.">
               </picture>
             </div>
-            <figcaption>Full homepage (scroll inside the frame): calculator, packages, licence path, reviews, FAQ and the free-lesson form.</figcaption>
+            <figcaption>Full homepage (scroll inside the frame): calculator, packages, license path, Google reviews, FAQ and the free-lesson form.</figcaption>
           </figure>
         </div>
       </div>
@@ -478,6 +479,26 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
       </tbody>
     </table>
     <p class="small" style="margin-top:14px">Checked from the public homepage only. Next I'd confirm the structured data in Google's Rich Results Test, check Search Console coverage and Core Web Vitals, and check that Request a Quote submissions are counted as GA4 key events.</p>
+    <h3 style="margin-top:40px">Then I built the fixes: a working concept</h3>
+    <p>To show the audit in practice, I built a small WooCommerce concept on my laptop with every fix applied and my B2B Spec &amp; Quote plugin running: a real Connectors category, an H1 that names the product, each phone number dialling its own line, search by part number, and quote-only products with spec tables and datasheets. Each quote is saved, emailed to sales and sent to the <code>dataLayer</code> as <code>generate_lead</code>.</p>
+    <p>Building it surfaced a real gap: <strong>WooCommerce prints no Product schema at all for products without a price</strong>, which is every quote-only part in a catalogue like MRO's. My plugin now prints Product schema with the part number and specs for those products.</p>
+    <div class="shots">
+      <figure>
+        <picture>
+          <source srcset="images/mro-home.webp" type="image/webp">
+          <img src="images/mro-home.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="Concept homepage for MRO Electronic Supply: the H1 reads Custom cable assemblies and wire harnesses, with Request a quote and Browse connectors buttons, Calgary and toll-free phone links, and a search box for part numbers.">
+        </picture>
+        <figcaption>Concept homepage: the H1 names what MRO makes, both phone numbers dial the right line, and engineers can search by part number.</figcaption>
+      </figure>
+      <figure>
+        <picture>
+          <source srcset="images/mro-quote.webp" type="image/webp">
+          <img src="images/mro-quote.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="Concept product page with the Request a quote dialog open for an SMA connector, and a tracking panel in the corner showing the quote_start event sent to the dataLayer.">
+        </picture>
+        <figcaption>Quote flow on a product page; the panel in the corner shows the event Google Tag Manager receives (<code>quote_start</code>, then <code>generate_lead</code> on send).</figcaption>
+      </figure>
+    </div>
+    <p class="small">Concept built for this interview with demo products and values; it is not MRO's live site and runs locally.</p>
   </div>
 </section>
 
