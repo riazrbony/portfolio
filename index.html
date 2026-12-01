@@ -526,11 +526,11 @@ footer ul li{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 
 <section class="band" id="mro">
   <div class="wrap">
-    <div class="head"><div class="tag"><svg class="ico tico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11h6M9 15h4"/></svg>Prepared for MRO</div><h2>A quick technical SEO check of mroelectronics.com</h2></div>
-    <p>I reviewed the public homepage on 24 November 2026: tags, headings, links, images and metadata. The site already has good bones: WordPress with WooCommerce, an SEO plugin, Google Tag Manager, full Open Graph tags and a clear title aimed at cable assemblies and wire harnesses. These are the fixes I'd start with.</p>
-    <div class="sev" role="img" aria-label="9 findings: 3 high priority, 4 medium, 1 low, 1 opportunity">
-      <div class="segs"><i class="h" style="flex:3"></i><i class="m" style="flex:4"></i><i class="l" style="flex:1"></i><i class="o" style="flex:1"></i></div>
-      <div class="legend" aria-hidden="true"><span style="--c:var(--em-block)">3 high</span><span style="--c:var(--pink)">4 medium</span><span style="--c:var(--hair)">1 low</span><span style="--c:var(--pink-ink)">1 opportunity</span></div>
+    <div class="head"><div class="tag"><svg class="ico tico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11h6M9 15h4"/></svg>Prepared for MRO</div><h2>SEO, competitor and GA4 review of mroelectronics.com</h2></div>
+    <p>I reviewed the homepage on 24 November 2026, then 16 more pages, five Canadian competitors, and Semrush and SE Ranking data (29 November to 1 December). The site already has good bones: WordPress with WooCommerce, an SEO plugin, Tag Manager and GA4, an <code>llms.txt</code> file and robots rules that welcome AI crawlers. Someone at MRO is clearly working on SEO; these findings build on that work.</p>
+    <div class="sev" role="img" aria-label="15 findings: 5 high priority, 7 medium, 2 low, 1 opportunity">
+      <div class="segs"><i class="h" style="flex:5"></i><i class="m" style="flex:7"></i><i class="l" style="flex:2"></i><i class="o" style="flex:1"></i></div>
+      <div class="legend" aria-hidden="true"><span style="--c:var(--em-block)">5 high</span><span style="--c:var(--pink)">7 medium</span><span style="--c:var(--hair)">2 low</span><span style="--c:var(--pink-ink)">1 opportunity</span></div>
     </div>
     <table class="audit stack">
       <thead><tr><th>Finding</th><th>Why it matters</th><th>Fix</th><th>Priority</th></tr></thead>
@@ -543,12 +543,41 @@ footer ul li{display:flex;align-items:center;gap:12px;margin-bottom:12px}
         <tr><td>Two URLs for the same pages (<code>/sectors-we-serve/</code> vs <code>/all-sectors-we-serve/</code>, <code>/about-us/</code> vs <code>/about/</code>)</td><td>Links split between versions, or pass through redirects.</td><td>Pick one URL each, update internal links, and 301-redirect the other.</td><td><span class="pri m">Medium</span></td></tr>
         <tr><td>The homepage is tagged like a blog article (published/modified dates)</td><td>It sends mixed signals about what kind of page this is.</td><td>Set the homepage as WebPage with Organization schema (name, logo, addresses, phones) in the SEO plugin.</td><td><span class="pri m">Medium</span></td></tr>
         <tr><td>Brand name spelled two ways ("MRO Electronics Supply LTD." and "MRO Electronic Supply Ltd.")</td><td>Search engines connect a business across sites by its name.</td><td>Use one legal name everywhere: metadata, schema, footer and Google Business Profiles.</td><td><span class="pri l">Low</span></td></tr>
+        <tr><td>Quote-only parts show a placeholder price of CA$1.00 in Product schema, with no MPN; specs are packed into the description</td><td>Search results and AI answers can show a wrong price, and part-number searches miss the specs.</td><td>Remove the placeholder price, add <code>mpn</code>, brand and each spec as <code>additionalProperty</code>.</td><td><span class="pri h">High</span></td></tr>
+        <tr><td>The shop page's title tag is a product name ("MS25042-22D W/CHAIN. DUST CAP…")</td><td>The catalogue can't rank for what it is.</td><td>Title it "Connectors, Cable and Parts Catalogue | MRO Electronics".</td><td><span class="pri h">High</span></td></tr>
+        <tr><td>Most capability-page images have no alt text (22 of 24 on All Capabilities)</td><td>Lost image search and an accessibility gap on the pages that sell.</td><td>Describe product and process photos; leave decorative images empty on purpose.</td><td><span class="pri m">Medium</span></td></tr>
+        <tr><td>Product meta descriptions run to 611 characters, and the H1 ends with a stray "^"</td><td>Google cuts the snippet, and the stray character looks careless to quality-focused buyers.</td><td>Keep descriptions near 155 characters; fix the template.</td><td><span class="pri m">Medium</span></td></tr>
+        <tr><td>Titles make claims that don't match each other ("35+ years", "over 30", "#1 in the world")</td><td>Defence buyers and Google's quality guidelines both reward claims that can be checked.</td><td>Use one founding year and plain, descriptive titles.</td><td><span class="pri m">Medium</span></td></tr>
+        <tr><td>Two H1s on the Mil-Spec Connectors category page</td><td>A muddled main topic for that page.</td><td>Keep one H1.</td><td><span class="pri l">Low</span></td></tr>
         <tr><td>Product pages: add part numbers and specs to the schema</td><td>Engineers search by part number and spec. Structured specs help those pages match the search.</td><td>Add <code>mpn</code> and <code>additionalProperty</code> to Product schema, which is what my plugin below does.</td><td><span class="pri o">Opportunity</span></td></tr>
       </tbody>
     </table>
-    <p class="small" style="margin-top:14px">Checked from the public homepage only. Next I'd confirm the structured data in Google's Rich Results Test, check Search Console coverage and Core Web Vitals, and check that Request a Quote submissions are counted as GA4 key events.</p>
+    <p class="small" style="margin-top:14px">Public pages only. Traffic and keyword figures are third-party estimates (Semrush, SE Ranking); GA4 and Search Console would set the real baseline.</p>
+    <h3 class="iconh" style="margin-top:40px"><svg class="ico hico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5L21 21"/></svg>What the competitor and search review found</h3>
+    <div class="results" aria-label="Key findings">
+      <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0M16 4a3.5 3.5 0 0 1 0 7M18 20a7 7 0 0 0-3-5.7"/></svg><b>~95%</b><span>of MRO's estimated Canadian organic traffic comes from searches for its own name</span></div>
+      <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9 17h6"/></svg><b>#1 in the US</b><span>for "electronics overmolding": proof that the Knowledge Hub articles already work</span></div>
+      <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><b>7 vs 2</b><span>industry pages at XACT EMS, the Calgary rival, against MRO's 2 sector pages</span></div>
+      <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><b>2.3%</b><span>of referring domains are Canadian, though MRO sells mainly to Canadian defence buyers</span></div>
+    </div>
+    <table class="audit stack" style="margin-top:18px">
+      <thead><tr><th>Competitor</th><th>Base</th><th>Where it is ahead or behind</th></tr></thead>
+      <tbody>
+        <tr><td>XACT EMS</td><td>Calgary, AB and Houston, TX</td><td>The real search rival: 7 industry pages, a case study, a "free drawing" offer and a cable configurator. Traffic is growing fast from a small base.</td></tr>
+        <tr><td>Promark Electronics</td><td>Saint-Laurent, QC</td><td>Bilingual site and quote form; no technical content.</td></tr>
+        <tr><td>Terminal &amp; Cable</td><td>Carignan, QC</td><td>AS9100D and CGP; relies on relationships, barely competes in search.</td></tr>
+        <tr><td>DAVWIRE</td><td>London, ON</td><td>Same certification set as MRO and named aircraft programs; no quote tools.</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:16px"><strong>Where MRO can win:</strong> no Canadian rival publishes engineering guides or has pages for MRO's niche sectors (counter-drone and radar, tactical fibre optics, mining, film and broadcast, robotics) or for its certifications (AS9100D, CGP, JCP, NCAGE). AI answers already cite MRO more than XACT (Semrush counts 14 mentions across 7 pages), so clear technical pages pay off twice: in Google and in AI search.</p>
+    <div class="box3" style="margin-top:18px">
+      <div><h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L4 17l3 3 5.2-5.2a4 4 0 0 0 5.3-5.3l-2.5 2.5-2.5-.5-.5-2.5z"/></svg>Days 1–30: fix and measure</h3><p>The technical fixes above, GA4 key events for every quote, call and email, Search Console linked, and a baseline of quote requests per month.</p></div>
+      <div><h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>Days 31–60: build pages</h3><p>Sector, certification and city pages, Organization and LocalBusiness schema, and a product-page audit starting with the 100 most-viewed parts.</p></div>
+      <div><h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg>Days 61–90: proof and content</h3><p>Two customer-cleared case studies, four engineering guides, a drawing upload on the quote form, and Canadian industry links (AIAC, CADSI) in place of low-value profiles.</p></div>
+    </div>
+    <p class="small" style="margin-top:12px">GA4 plan: <code>generate_lead</code>, <code>drawing_upload</code>, <code>phone_click</code> by office and <code>email_click</code> as key events; <code>quote_cta_click</code> and <code>file_download</code> for diagnosis; an AI-tools channel group; and Consent Mode v2 for Quebec's Law 25.</p>
     <h3 class="iconh" style="margin-top:40px"><svg class="ico hico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l4 4M3 21l9-9M11 4l5 5 3-3-5-5z"/></svg>Then I built the fixes: a working concept</h3>
-    <p>To show the audit in practice, I built a small WooCommerce concept on my laptop with every fix applied and my B2B Spec &amp; Quote plugin running: a real Connectors category, an H1 that names the product, each phone number dialling its own line, search by part number, and quote-only products with spec tables and datasheets. Each quote is saved, emailed to sales and sent to the <code>dataLayer</code> as <code>generate_lead</code>.</p>
+    <p>To show the plan working, I built a WooCommerce concept on my laptop with the fixes applied and my B2B Spec &amp; Quote plugin running. It answers the competitor gaps directly: a "send us your drawing" quote form with file upload that also records the lead's source and campaign, six sector pages and a certifications page, a Knowledge Hub guide, a "build this into an assembly" button on every part, and the full GA4 event plan with a consent banner. Each quote is saved, emailed to sales and sent to the <code>dataLayer</code> as <code>generate_lead</code>.</p>
     <p>Building it surfaced a real gap: <strong>WooCommerce prints no Product schema at all for products without a price</strong>, which is every quote-only part in a catalogue like MRO's. My plugin now prints Product schema with the part number and specs for those products.</p>
     <div class="shots">
       <figure>
