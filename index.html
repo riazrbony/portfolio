@@ -24,13 +24,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 /* VOICE: confident, plain, evidence first — a developer who shows how, not just what.
    IDEA: a component datasheet: part header, spec table, block diagram, test results.
    PICTURE: the measurement chain as a block diagram, click → GTM → GA4 → Ads → report, looping back.
-   COLOUR and TYPE: white, black, emerald blocks, pale pink for "fill in" slots; Schibsted Grotesk 800/400.
+   COLOUR and TYPE: soothing mist background, deep slate ink, sage-teal accent, soft sky secondary; rounded cards; Schibsted Grotesk 800/400.
    LAYOUT: page cut into rectangles like a medicine box; case studies as datasheet sections with a spec rail. */
 :root{color-scheme:light dark;
---bg:light-dark(#fff,#04140d);--ink:light-dark(#0b0b0b,#eef6f1);--soft:light-dark(#4a4f4c,#a9bdb2);
---em:#00a86b;--em-ink:light-dark(#006b45,#4fe0a6);--em-block:light-dark(#00a86b,#0a6b48);
---pink:light-dark(#ffd6e0,#4a2530);--pink-ink:light-dark(#7a1f37,#ffd6e0);
---line:light-dark(#0b0b0b,#2b4a3c);--hair:light-dark(#dcdfdd,#1d3a2d);--card:light-dark(#f4f7f5,#0a2018)}
+--bg:light-dark(#F4F8F7,#0D191B);--surface:light-dark(#FFFFFF,#13252A);--ink:light-dark(#17313A,#E4EFED);--soft:light-dark(#566B70,#9FB6B5);
+--em:#2F8F83;--em-ink:light-dark(#22716A,#86D6C9);--em-block:light-dark(#2F8F83,#1F6E66);--em-tint:light-dark(#E3F1EE,#173431);
+--pink:light-dark(#CFE0F2,#22374F);--pink-ink:light-dark(#3E5C88,#BCD2EE);
+--line:light-dark(#D3E1DE,#24403F);--hair:light-dark(#E2EBE9,#1D3534);--card:light-dark(#EEF4F3,#11211F);
+--shadow:0 1px 2px rgba(23,49,58,.05),0 10px 28px rgba(23,49,58,.07)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -174,6 +175,73 @@ footer ul{list-style:none;margin:0;padding:0;font-size:17px}footer li{margin-bot
 .diagram .fig{min-height:320px}
 table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--hair)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td:first-child{width:auto}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;font-weight:700;color:var(--soft)}.stack td:empty{display:none}
 }
+
+/* 2026 refresh: soothing palette, rounded cards, icons */
+body{background:var(--bg)}
+nav.top{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--hair)}
+nav.top b{display:inline-flex;align-items:center;gap:10px}
+.mono{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#2F8F83,#3E7EA6);color:#fff;font-size:13px;letter-spacing:.02em}
+nav.top a{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px}
+nav.top a:hover,nav.top a:focus-visible{background:var(--em-tint);color:var(--em-ink)}
+.nico{width:17px;height:17px;stroke-width:1.9}
+.part{display:inline-flex;align-items:center;gap:8px;background:var(--em-tint);padding:6px 14px;border-radius:999px;font-size:14.5px}
+.sico{width:18px;height:18px;color:var(--em-ink);stroke-width:1.9}
+.spec{border-top:0;background:var(--surface);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.spec th,.spec td{padding:13px 16px;border-bottom:1px solid var(--hair)}
+.spec tr:last-child th,.spec tr:last-child td{border-bottom:0}
+.spec th{width:34%;white-space:nowrap}
+.spec th .sico{vertical-align:-3px;margin-right:8px}
+.btn{border-radius:999px;gap:9px;border:1.5px solid var(--line);background:var(--surface);transition:transform .15s,box-shadow .15s,background .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+.btn.solid{background:var(--em-block);border-color:var(--em-block)}
+.bico{width:18px;height:18px}
+.diagram{background:linear-gradient(150deg,#2F8F83 0%,#2E7A8C 55%,#3D6E9A 100%);border-radius:28px;box-shadow:var(--shadow)}
+.head{border-top:0;padding-top:0;align-items:center}
+.head .tag{display:inline-flex;align-items:center;gap:8px;justify-self:start;background:var(--em-tint);color:var(--em-ink);padding:7px 14px;border-radius:999px;font-size:14.5px}
+.tico{width:18px;height:18px;stroke-width:1.9}
+.case{background:var(--surface);border:1px solid var(--hair);border-radius:24px;padding:clamp(20px,3vw,34px);margin-bottom:22px;box-shadow:var(--shadow)}
+.rail dt{display:flex;align-items:center;gap:7px}
+.dico{width:16px;height:16px;color:var(--em-ink);stroke-width:2}
+.rail dd{padding-left:23px}
+.cols h4,.iconh{display:flex;align-items:center;gap:9px}
+.hico{width:20px;height:20px;padding:5px;box-sizing:content-box;border-radius:9px;background:var(--em-tint);color:var(--em-ink);stroke-width:1.9}
+ul.ticks{list-style:none;padding-left:0}
+ul.ticks li{position:relative;padding-left:28px}
+ul.ticks li::before{content:"";position:absolute;left:0;top:3px;width:19px;height:19px;border-radius:50%;background:var(--em-tint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232F8F83' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/13px no-repeat}
+ol.steps{list-style:none;padding-left:0;counter-reset:st}
+ol.steps li{position:relative;padding-left:34px;counter-increment:st}
+ol.steps li::before{content:counter(st);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--em-block);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center}
+.results{gap:12px;background:none;border:0}
+.results div{background:var(--card);border-radius:16px;padding:16px}
+.results .ico{width:34px;height:34px;padding:7px;box-sizing:border-box;border-radius:10px;background:var(--surface);color:var(--em-ink)}
+.viz figure{border:1px solid var(--hair);border-radius:18px;background:var(--surface)}
+.btrack{border-radius:8px;overflow:hidden}
+.bfill.k{background:#8FA7AD}
+.brange{background:repeating-linear-gradient(135deg,#8FA7AD 0 3px,transparent 3px 7px)}
+.cstack,.cstack i{border-radius:6px 6px 0 0}
+.cc{border-bottom:1px solid var(--line)}
+.process{background:linear-gradient(160deg,var(--em-tint),var(--pink));color:var(--ink)}
+.flow{gap:14px}
+.flow div{border-left:0;background:var(--surface);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+.flow .ico{width:40px;height:40px;padding:9px;box-sizing:border-box;border-radius:12px;background:var(--em-tint);color:var(--em-ink)}
+table.audit{border-top:0;background:var(--surface);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+.audit th,.audit td{padding:12px 14px}
+.audit thead th{background:var(--card)}
+.pri{border-radius:999px;padding:2px 10px}
+.segs{border-radius:999px;overflow:hidden}
+pre{background:#12262B;border-radius:16px}
+.code button{border-radius:999px;background:var(--em-tint);color:var(--em-ink)}
+.box3{gap:14px;background:none;border:0}
+.box3>div{background:var(--surface);border:1px solid var(--hair);border-radius:20px;box-shadow:var(--shadow)}
+.box3 .ico{width:40px;height:40px;padding:9px;box-sizing:border-box;border-radius:12px;background:var(--em-tint)}
+.shots img,.shots .tall{border:1px solid var(--line);border-radius:16px}
+.shots .tall img{border-radius:0}
+.chip{border-radius:999px}
+footer{background:linear-gradient(150deg,#17454A,#1F3D57);color:#EAF4F2}
+footer a{color:#BFE6DE}
+footer ul li{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.fico{width:38px;height:38px;padding:9px;box-sizing:border-box;border-radius:12px;background:rgba(255,255,255,.1);color:#BFE6DE;flex:none}
+@media(max-width:600px){nav.top a{padding:6px 8px}.nico{display:none}.case{border-radius:20px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -184,13 +252,13 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 
 <nav class="top" aria-label="Sections">
   <div class="wrap">
-    <b>Riaz Rahman</b>
+    <b><span class="mono" aria-hidden="true">RR</span>Riaz Rahman</b>
     <div class="scroll">
-      <a href="#work">Work</a>
-      <a href="#method">How I measure</a>
-      <a href="#mro">MRO audit</a>
-      <a href="#code">Code</a>
-      <a href="#contact">Contact</a>
+      <a href="#work"><svg class="ico nico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>Work</a>
+      <a href="#method"><svg class="ico nico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14l4-4"/><path d="M3.5 18a9 9 0 1 1 17 0"/></svg>How I measure</a>
+      <a href="#mro"><svg class="ico nico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11h6M9 15h4"/></svg>MRO audit</a>
+      <a href="#code"><svg class="ico nico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg>Code</a>
+      <a href="#contact"><svg class="ico nico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Contact</a>
     </div>
   </div>
 </nav>
@@ -198,18 +266,18 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <header class="band hero">
   <div class="wrap">
     <div>
-      <div class="part">Web Developer &amp; Digital Solutions Specialist · Calgary, AB</div>
+      <div class="part"><svg class="ico sico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Web Developer &amp; Digital Solutions Specialist · Calgary, AB</div>
       <h1>I build WordPress and WooCommerce sites, then prove what they earn.</h1>
       <p class="lede">8+ years across e-commerce, product and front-end work. I write the plugin, set up the tracking, run the ads and read the data, so a business can see which page, search or campaign brought in the lead.</p>
       <table class="spec">
-        <tr><th>Build</th><td>WordPress, WooCommerce, PHP, HTML, CSS, JavaScript, custom plugins, REST APIs</td></tr>
-        <tr><th>Measure</th><td>Google Analytics 4, Google Tag Manager, Search Console, Looker Studio</td></tr>
-        <tr><th>Grow</th><td>Google Ads (search &amp; call), technical and local SEO, schema markup, landing pages</td></tr>
-        <tr><th>Also</th><td>WCAG/AODA accessibility, design systems, Python basics, AI-assisted workflows</td></tr>
+        <tr><th><svg class="ico sico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg>Build</th><td>WordPress, WooCommerce, PHP, HTML, CSS, JavaScript, custom plugins, REST APIs</td></tr>
+        <tr><th><svg class="ico sico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Measure</th><td>Google Analytics 4, Google Tag Manager, Search Console, Looker Studio</td></tr>
+        <tr><th><svg class="ico sico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>Grow</th><td>Google Ads (search &amp; call), technical and local SEO, schema markup, landing pages</td></tr>
+        <tr><th><svg class="ico sico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Also</th><td>WCAG/AODA accessibility, design systems, Python basics, AI-assisted workflows</td></tr>
       </table>
       <div class="cta">
-        <a class="btn solid" href="#work" data-track="cta_case_studies">See the case studies</a>
-        <a class="btn" href="#mro" data-track="cta_mro_audit">Read my MRO audit</a>
+        <a class="btn solid" href="#work" data-track="cta_case_studies">See the case studies<svg class="ico bico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn" href="#mro" data-track="cta_mro_audit"><svg class="ico bico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11h6M9 15h4"/></svg>Read my MRO audit</a>
       </div>
     </div>
     <figure class="diagram" aria-labelledby="dcap" style="margin:0">
@@ -217,11 +285,11 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
         <svg viewBox="0 0 520 420" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Measurement chain: a click or call is tagged in Google Tag Manager, recorded as a GA4 key event, imported to Google Ads as a conversion, and reported in Looker Studio, which feeds the next round of changes.">
           <defs>
             <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fff"/></marker>
-            <g id="blk"><rect x="6" y="8" width="300" height="56" fill="#00000033"/><rect width="300" height="56" fill="#fff"/><rect width="8" height="56" fill="#0b0b0b"/></g>
+            <g id="blk"><rect x="4" y="6" width="300" height="56" rx="10" fill="#0000001f"/><rect width="300" height="56" rx="10" fill="#fff"/><rect width="8" height="56" rx="2" fill="#2F8F83"/></g>
           </defs>
           <g font-family="Schibsted Grotesk, sans-serif">
             <use href="#blk" x="40" y="14"/><use href="#blk" x="90" y="96"/><use href="#blk" x="140" y="178"/><use href="#blk" x="90" y="260"/><use href="#blk" x="40" y="342"/>
-            <g fill="#0b0b0b">
+            <g fill="#17313A">
               <text x="62" y="38" font-size="16" font-weight="800">Visitor clicks or calls</text><text x="62" y="57" font-size="13">ad, search result, quote button</text>
               <text x="112" y="120" font-size="16" font-weight="800">Google Tag Manager</text><text x="112" y="139" font-size="13">dataLayer event → tag fires</text>
               <text x="162" y="202" font-size="16" font-weight="800">GA4 key event</text><text x="162" y="221" font-size="13">generate_lead, call_click</text>
@@ -243,7 +311,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 
 <section class="band" id="work">
   <div class="wrap">
-    <div class="head"><div class="tag">Case studies</div><h2>Work with real clients, real traffic and real leads</h2></div>
+    <div class="head"><div class="tag"><svg class="ico tico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>Case studies</div><h2>Work with real clients, real traffic and real leads</h2></div>
 
     <article class="case">
       <div class="rail"><svg class="art" viewBox="0 0 220 124" role="img" aria-label="Illustration of a tow truck carrying a car">
@@ -259,17 +327,17 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <circle class="k" cx="52" cy="99" r="13"/><circle class="w" cx="52" cy="99" r="4"/>
 <circle class="k" cx="166" cy="99" r="13"/><circle class="w" cx="166" cy="99" r="4"/>
 </svg><dl>
-        <dt>Client</dt><dd>iFAST Roadside Assistance, Greater Toronto Area</dd>
-        <dt>Role</dt><dd>Google Ads, conversion tracking, local SEO</dd>
-        <dt>Stack</dt><dd>Google Ads, GTM, GA4, Search Console</dd>
-        <dt>Live</dt><dd><a href="https://www.ifastroadside.ca/">ifastroadside.ca</a></dd>
+        <dt><svg class="ico dico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Client</dt><dd>iFAST Roadside Assistance, Greater Toronto Area</dd>
+        <dt><svg class="ico dico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M8.5 13.5L7 21l5-3 5 3-1.5-7.5"/></svg>Role</dt><dd>Google Ads, conversion tracking, local SEO</dd>
+        <dt><svg class="ico dico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>Stack</dt><dd>Google Ads, GTM, GA4, Search Console</dd>
+        <dt><svg class="ico dico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Live</dt><dd><a href="https://www.ifastroadside.ca/">ifastroadside.ca</a></dd>
       </dl></div>
       <div>
         <h3>Turning emergency searches into phone calls a 24/7 tow business can count</h3>
         <p>iFAST sells urgent help: towing, jump starts, lockouts and mobile tire service across the GTA. Customers don't fill in forms; they tap to call or message on WhatsApp. So the job was to buy the right searches and to count every call and message as a lead.</p>
         <div class="cols">
           <div>
-            <h4>How I did it</h4>
+            <h4><svg class="ico hico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17M11 6h9M11 12h9M11 18h9"/></svg>How I did it</h4>
             <ol class="steps">
               <li>Built Search campaigns by service (towing, battery, tires, lockout) so budget and ad copy match what the driver typed.</li>
               <li>Targeted the GTA service area, ran ads 24/7, and added negative keywords to cut job seekers and DIY searches.</li>
@@ -278,7 +346,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
             </ol>
           </div>
           <div>
-            <h4>What I'd do next</h4>
+            <h4><svg class="ico hico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>What I'd do next</h4>
             <ul class="ticks">
               <li>Add LocalBusiness / AutomotiveBusiness schema with service areas and opening hours.</li>
               <li>Build city pages for Mississauga, Brampton, Markham and Vaughan, which the site's description names but doesn't have pages for yet.</li>
@@ -313,18 +381,18 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <rect class="w" x="56" y="62" width="30" height="6" rx="2"/><rect class="w" x="56" y="74" width="20" height="6" rx="2"/>
 <rect class="pk" x="56" y="88" width="42" height="9" rx="2"/>
 </svg><dl>
-        <dt>Company</dt><dd>Chaldal (Y Combinator W15) in partnership with Robi Axiata, Bangladesh</dd>
-        <dt>Launched</dt><dd>2019, ran about 2½ years</dd>
-        <dt>Channels</dt><dd>Google Ads, Facebook Ads, SEO</dd>
-        <dt>Role</dt><dd>Built and ran the whole site</dd>
-        <dt>Stack</dt><dd>WordPress, WooCommerce, PHP, custom plugins, Python scripts</dd>
+        <dt><svg class="ico dico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M10 21v-4h4v4"/></svg>Company</dt><dd>Chaldal (Y Combinator W15) in partnership with Robi Axiata, Bangladesh</dd>
+        <dt><svg class="ico dico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Launched</dt><dd>2019, ran about 2½ years</dd>
+        <dt><svg class="ico dico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h3l6 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg>Channels</dt><dd>Google Ads, Facebook Ads, SEO</dd>
+        <dt><svg class="ico dico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M8.5 13.5L7 21l5-3 5 3-1.5-7.5"/></svg>Role</dt><dd>Built and ran the whole site</dd>
+        <dt><svg class="ico dico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>Stack</dt><dd>WordPress, WooCommerce, PHP, custom plugins, Python scripts</dd>
       </dl></div>
       <div>
         <h3>A WooCommerce store selling smartphones bundled with mobile plans</h3>
         <p>A pilot partnership between Chaldal and Robi, one of Bangladesh's largest mobile operators, to sell smartphones bundled with Robi plans. I created the WooCommerce site from scratch and kept it running: catalog, bundles, checkout and the custom plugins that made phone-plus-plan sales work. The pilot grew into a store that ran for about two and a half years.</p>
         <div class="cols">
           <div>
-            <h4>What I built</h4>
+            <h4><svg class="ico hico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L4 17l3 3 5.2-5.2a4 4 0 0 0 5.3-5.3l-2.5 2.5-2.5-.5-.5-2.5z"/></svg>What I built</h4>
             <ul class="ticks">
               <li>Phone catalog with variations (model, storage, colour) and plan bundles attached to each handset.</li>
               <li>Custom PHP plugins for bundle logic and order handling the stock WooCommerce setup couldn't do.</li>
@@ -333,7 +401,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
             </ul>
           </div>
           <div>
-            <h4>How it grew</h4>
+            <h4><svg class="ico hico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>How it grew</h4>
             <ol class="steps">
               <li><b>Months 1–2:</b> Google Ads and Facebook Ads on a $300/week budget, bidding for leads to build traffic and awareness.</li>
               <li><b>Month 3:</b> first sales, 2 at first, then 10–12 phone-and-plan bundles. Stock of 9–11 devices at a time held sales back.</li>
@@ -392,17 +460,17 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <circle class="k" cx="160" cy="96" r="13"/><circle class="w" cx="160" cy="96" r="4"/>
 <path class="p" d="M190 44c-9-12-15-19-15-27a15 15 0 0130 0c0 8-6 15-15 27z"/><circle class="pk" cx="190" cy="17" r="6"/>
 </svg><dl>
-        <dt>Project</dt><dd>Karoute, driving lessons in Toronto</dd>
-        <dt>Status</dt><dd>Homepage redesign built; launch pending</dd>
-        <dt>Stack</dt><dd>WordPress, Blocksy, Elementor, custom booking plugin (PHP, REST API), GA4 via GTM</dd>
-        <dt>Current site</dt><dd><a href="https://www.karoute.com/">karoute.com</a></dd>
+        <dt><svg class="ico dico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Project</dt><dd>Karoute, driving lessons in Toronto</dd>
+        <dt><svg class="ico dico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Status</dt><dd>Homepage redesign built; launch pending</dd>
+        <dt><svg class="ico dico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>Stack</dt><dd>WordPress, Blocksy, Elementor, custom booking plugin (PHP, REST API), GA4 via GTM</dd>
+        <dt><svg class="ico dico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Current site</dt><dd><a href="https://www.karoute.com/">karoute.com</a></dd>
       </dl></div>
       <div>
         <h3>A homepage built to turn learner drivers into free-lesson leads</h3>
         <p>Karoute is a driving school launching in downtown Toronto. I rebuilt its homepage in WordPress around one goal: get a learner's mobile number for a free first lesson, then make booking and pricing obvious.</p>
         <div class="cols">
           <div>
-            <h4>What I built</h4>
+            <h4><svg class="ico hico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L4 17l3 3 5.2-5.2a4 4 0 0 0 5.3-5.3l-2.5 2.5-2.5-.5-.5-2.5z"/></svg>What I built</h4>
             <ul class="ticks">
               <li>Homepage in free Elementor on the Blocksy theme, native widgets only, so the team can edit it without code.</li>
               <li>My own <code>karoute-booking</code> plugin: custom post types for packages, instructors and bookings, plus REST endpoints for bookings and leads.</li>
@@ -412,7 +480,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
             </ul>
           </div>
           <div>
-            <h4>Tracking and SEO plan</h4>
+            <h4><svg class="ico hico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Tracking and SEO plan</h4>
             <ul class="ticks">
               <li>dataLayer events ready for GA4 in GTM: <code>kr_lead_start</code> → <code>generate_lead</code>, plus <code>sign_up_sms_optin</code> and <code>kr_calculator_used</code>.</li>
               <li>Service area starts with downtown postal codes (M4, M5, M6); a page per neighbourhood comes next, then the GTA.</li>
@@ -445,7 +513,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 
 <section class="band process" id="method">
   <div class="wrap">
-    <div class="head"><div class="tag">How I measure</div><h2>The same five steps on every site, so SEO and ads results are counted, not guessed</h2></div>
+    <div class="head"><div class="tag"><svg class="ico tico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14l4-4"/><path d="M3.5 18a9 9 0 1 1 17 0"/></svg>How I measure</div><h2>The same five steps on every site, so SEO and ads results are counted, not guessed</h2></div>
     <div class="flow">
       <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.5h6V4M8.5 10h7M8.5 14h5"/></svg><b>1. Plan</b><p>Agree what counts as a win: a quote request, a call, a datasheet download. Write it down as a short measurement plan.</p></div>
       <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V3h9l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><b>2. Tag</b><p>Push clean <code>dataLayer</code> events from the site; fire GA4 tags from Google Tag Manager, never hard-coded.</p></div>
@@ -458,7 +526,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 
 <section class="band" id="mro">
   <div class="wrap">
-    <div class="head"><div class="tag">Prepared for MRO</div><h2>A quick technical SEO check of mroelectronics.com</h2></div>
+    <div class="head"><div class="tag"><svg class="ico tico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11h6M9 15h4"/></svg>Prepared for MRO</div><h2>A quick technical SEO check of mroelectronics.com</h2></div>
     <p>I reviewed the public homepage on 24 November 2026: tags, headings, links, images and metadata. The site already has good bones: WordPress with WooCommerce, an SEO plugin, Google Tag Manager, full Open Graph tags and a clear title aimed at cable assemblies and wire harnesses. These are the fixes I'd start with.</p>
     <div class="sev" role="img" aria-label="9 findings: 3 high priority, 4 medium, 1 low, 1 opportunity">
       <div class="segs"><i class="h" style="flex:3"></i><i class="m" style="flex:4"></i><i class="l" style="flex:1"></i><i class="o" style="flex:1"></i></div>
@@ -479,7 +547,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
       </tbody>
     </table>
     <p class="small" style="margin-top:14px">Checked from the public homepage only. Next I'd confirm the structured data in Google's Rich Results Test, check Search Console coverage and Core Web Vitals, and check that Request a Quote submissions are counted as GA4 key events.</p>
-    <h3 style="margin-top:40px">Then I built the fixes: a working concept</h3>
+    <h3 class="iconh" style="margin-top:40px"><svg class="ico hico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l4 4M3 21l9-9M11 4l5 5 3-3-5-5z"/></svg>Then I built the fixes: a working concept</h3>
     <p>To show the audit in practice, I built a small WooCommerce concept on my laptop with every fix applied and my B2B Spec &amp; Quote plugin running: a real Connectors category, an H1 that names the product, each phone number dialling its own line, search by part number, and quote-only products with spec tables and datasheets. Each quote is saved, emailed to sales and sent to the <code>dataLayer</code> as <code>generate_lead</code>.</p>
     <p>Building it surfaced a real gap: <strong>WooCommerce prints no Product schema at all for products without a price</strong>, which is every quote-only part in a catalogue like MRO's. My plugin now prints Product schema with the part number and specs for those products.</p>
     <div class="shots">
@@ -504,7 +572,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 
 <section class="band" id="code" style="background:var(--card)">
   <div class="wrap">
-    <div class="head"><div class="tag">Code sample</div><h2>B2B Spec Sheet &amp; Quote: a WooCommerce plugin for electronics catalogs</h2></div>
+    <div class="head"><div class="tag"><svg class="ico tico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg>Code sample</div><h2>B2B Spec Sheet &amp; Quote: a WooCommerce plugin for electronics catalogs</h2></div>
     <div class="box3">
       <div><h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.5 11h11L21 7H6.5"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg>For buyers</h3><p>A specifications tab, a datasheet download and a "Request a quote" dialog on every product. Accessible, mobile-friendly, no jQuery.</p></div>
       <div><h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5L21 21"/></svg>For search</h3><p>Adds the part number, every spec and the datasheet to WooCommerce's Product schema, so Google can read the technical data.</p></div>
@@ -529,7 +597,7 @@ add_filter( 'woocommerce_structured_data_product', function ( $markup, $product 
 }, 10, 2 );</code></pre>
     </div>
     <p class="small" style="margin-top:12px">Simplified from the plugin's <code>extend_product_schema()</code> method. Also includes: nonce check, honeypot and rate limit on the quote API, sanitised input and escaped output.</p>
-    <div class="cta"><a class="btn solid" href="https://github.com/riazrbony/b2b-spec-quote" data-track="github_plugin">View the full code on GitHub</a></div>
+    <div class="cta"><a class="btn solid" href="https://github.com/riazrbony/b2b-spec-quote" data-track="github_plugin"><svg class="ico bico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg>View the full code on GitHub</a></div>
   </div>
 </section>
 
@@ -540,10 +608,10 @@ add_filter( 'woocommerce_structured_data_product', function ( $markup, $product 
       <p style="margin-top:14px">I'm most useful where code, analytics and sales meet: a quote flow that sales can trust, product pages engineers can find, and reports that show what's working.</p>
     </div>
     <ul>
-      <li>Email: <a href="mailto:riazrbony@outlook.com" data-track="contact_email">riazrbony@outlook.com</a></li>
-      <li>Phone: 226-724-5001</li>
-      <li>LinkedIn: <a href="https://www.linkedin.com/in/riazrbony" data-track="contact_linkedin">linkedin.com/in/riazrbony</a></li>
-      <li>Design work: <a href="https://riazrbony.carbonmade.com" data-track="contact_design_portfolio">riazrbony.carbonmade.com</a></li>
+      <li><svg class="ico fico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>Email: <a href="mailto:riazrbony@outlook.com" data-track="contact_email">riazrbony@outlook.com</a></span></li>
+      <li><svg class="ico fico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span>Phone: <a href="tel:+12267245001" data-track="contact_phone">226-724-5001</a></span></li>
+      <li><svg class="ico fico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v6M8 7.5v.01M12 17v-6M12 13.5a2.5 2.5 0 0 1 5 0V17"/></svg><span>LinkedIn: <a href="https://www.linkedin.com/in/riazrbony" data-track="contact_linkedin">linkedin.com/in/riazrbony</a></span></li>
+      <li><svg class="ico fico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1.2"/><circle cx="12" cy="7.5" r="1.2"/><circle cx="16" cy="10" r="1.2"/><path d="M12 21a2.5 2.5 0 0 1 0-5h2"/></svg><span>Design work: <a href="https://riazrbony.carbonmade.com" data-track="contact_design_portfolio">riazrbony.carbonmade.com</a></span></li>
     </ul>
   </div>
 </footer>
